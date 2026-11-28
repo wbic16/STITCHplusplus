@@ -1,3 +1,0 @@
-$ stitch try .stitch/standalone/c4/min.m
-SAME CRASH: .stitch/standalone/c4/min.m -> NSInvalidArgumentException in -[KVStore items]
-  7 code lines, plain library code

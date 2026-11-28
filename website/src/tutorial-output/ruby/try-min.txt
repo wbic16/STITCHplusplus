@@ -1,3 +1,0 @@
-$ stitch try .stitch/standalone/c4/min.rb
-SAME CRASH: .stitch/standalone/c4/min.rb -> KeyError in Hash#fetch
-  5 code lines, plain library code
