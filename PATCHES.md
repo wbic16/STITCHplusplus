@@ -2,14 +2,14 @@
 
 Fork: `wbic16/STITCHplusplus` of `hgarrereyn/STITCHplusplus`
 Fork base: `945ef8b1d50fd6c8d90932849c05e71ee006f27e` (upstream `main` at fork time, 2026-11-27)
-Change set: minimization, EE 1198 (2026-11-27) — task `34.6.5/7.6.8/6.5.11`
+Change set: minimization passes 1–2, EE 1198–1199 (2026-11-27) — task `34.6.5/7.6.8/6.5.11`
 Working record: `minimize.phext` (SQ-hosted on aletheia-core, `~/work/stitchplusplus-minimize/`) — this file is rendered from it.
 
-Upstream authorship and attribution are unchanged: README, the paper citation, and LICENSE (MIT) stand exactly as upstream published them. Nothing in this patch set modifies any upstream file's contents; it only removes the two classes below.
+Upstream authorship and attribution are unchanged: README, the paper citation, and LICENSE (MIT) stand exactly as upstream published them. This patch set removes 413 files (2189361 B) in the four classes below and modifies two files: `.gitignore` and `.dockerignore` each lose only their `website/` lines (decision D7), which named a tree removed in D2. No other upstream file's contents are modified. Two documentation drifts are recorded, not repaired: README's badges/release text describe the GitHub Actions flow removed in D1 (F2), and README.md:20 links to `projects/README.md`, removed in D4.
 
 ## Scope note — seed data untouched
 
-Per Will's direction (2026-11-27): the SEED-DATA category — 3,593 files of fuzzing seed corpora, principally under `projects/*/harness/data/`, plus seed files under `examples/` — is out of scope for the minimization review and is **untouched** by this patch set: no seed file is added, modified, or deleted. A post-cut manifest diff against the EE 1197 categorization verifies this (seed section identical).
+Per Will's direction (2026-11-27): the SEED-DATA category — 3,593 files of fuzzing seed corpora, principally under `projects/*/harness/data/`, plus seed files under `examples/` — is out of scope for the minimization review and is **untouched** by this patch set: no seed file is added, modified, or deleted. The seed files under `projects/` remain in place even though the harness trees around them are removed in D4. A post-cut manifest diff against the EE 1197 categorization verifies this (seed section identical).
 
 ## Removed — GitHub Actions workflows (`.github/`, 5 files, 26335 B)
 
@@ -249,15 +249,245 @@ website/ appears in neither the wheel force-include table nor the sdist include 
 | `website/src/tutorial-output/swift/write.txt` | 589 |
 | `website/src/tutorial-output/swift/written.txt` | 521 |
 
-## Class 3 — no further removals
+## Removed — evaluation projects (`projects/`, 186 files, 1461011 B)
 
-Decision D3 — minimize.phext `1.1.1/1.3.1/1.1.3`: the remaining in-scope files were individually checked for unreferenced bulk (path scan, duplicate scan, largest-file review, code-level reference greps). None qualified. The minimization is exactly the 220 files above (721654 B).
+Decision D4 — minimize.phext `1.1.1/1.3.1/1.1.4`
+
+(1) Path-form check: for each of the 24 project roots, the string 'projects/<lang>/<name>' occurs nowhere outside that project's own tree in the post-pass-1 tree; the only 'projects/' string in the whole kept tree is README.md:20, a link to the class index projects/README.md itself (the index is part of this class and is cut with it; the README link becomes dangling — upstream docs are not rewritten, the drift is recorded here and in PATCHES.md, same treatment as F2). The one apparent exception, projects/README.md's 'cd projects/python/tomlkit', is inside the class. (2) Name-form check: the only name hits outside projects/ are (a) skill/stitch/reference worked examples of the `stitch init` command naming the upstream libraries with git URLs — cpp.md: 'stitch init cjson --git https://github.com/DaveGamble/cJSON --rev v1.7.18'; python.md (tomlkit), ruby.md (rexml), swift.md (swiftsoup) likewise; rust.md's 'stitch init semver' names dtolnay/semver, a different library than javascript/semver — instructions for creating a new project, not references to these checked-in trees; (b) identifier collisions (expr, yaml, url, regex as ordinary code identifiers) and engine/Cargo.lock crate names (semver, smallvec — the Rust engine's own dependencies). (3) tests/standalone_fidelity.py takes PROJECT_DIR arguments and names no project; tests/languages.py and tests/smoke.sh operate on examples/, never projects/. (4) projects/ appears in neither the wheel force-include table nor the sdist include list in pyproject.toml — it ships in no artifact.
+
+| File | Bytes |
+|---|---:|
+| `projects/README.md` | 5032 |
+| `projects/cpp/cjson/.dockerignore` | 13 |
+| `projects/cpp/cjson/.gitignore` | 9 |
+| `projects/cpp/cjson/Dockerfile` | 308 |
+| `projects/cpp/cjson/harness/build/create.cpp` | 3245 |
+| `projects/cpp/cjson/harness/objects.hpp` | 5430 |
+| `projects/cpp/cjson/harness/parse/parse.cpp` | 1817 |
+| `projects/cpp/cjson/harness/query/print.cpp` | 1197 |
+| `projects/cpp/cjson/harness/query/query.cpp` | 5722 |
+| `projects/cpp/cjson/harness/tree/array.cpp` | 2297 |
+| `projects/cpp/cjson/harness/tree/object.cpp` | 4093 |
+| `projects/cpp/cjson/harness/tree/references.cpp` | 4146 |
+| `projects/cpp/cjson/harness/utils/utils.cpp` | 4154 |
+| `projects/cpp/cjson/stitch.toml` | 739 |
+| `projects/cpp/libxml2/.dockerignore` | 8 |
+| `projects/cpp/libxml2/.gitignore` | 9 |
+| `projects/cpp/libxml2/Dockerfile` | 556 |
+| `projects/cpp/libxml2/harness/ext/containers.cpp` | 6102 |
+| `projects/cpp/libxml2/harness/ext/g_axes.cpp` | 30867 |
+| `projects/cpp/libxml2/harness/ext/g_more.cpp` | 14746 |
+| `projects/cpp/libxml2/harness/ext/g_options.cpp` | 65040 |
+| `projects/cpp/libxml2/harness/ext/g_regex.cpp` | 3031 |
+| `projects/cpp/libxml2/harness/ext/io_save.cpp` | 19625 |
+| `projects/cpp/libxml2/harness/ext/parsers.cpp` | 12005 |
+| `projects/cpp/libxml2/harness/ext/reader.cpp` | 18336 |
+| `projects/cpp/libxml2/harness/ext/reader2.cpp` | 14977 |
+| `projects/cpp/libxml2/harness/ext/schema2.cpp` | 16622 |
+| `projects/cpp/libxml2/harness/ext/schemas.cpp` | 7176 |
+| `projects/cpp/libxml2/harness/ext/strings.cpp` | 8094 |
+| `projects/cpp/libxml2/harness/ext/tree2.cpp` | 11812 |
+| `projects/cpp/libxml2/harness/ext/uris.cpp` | 3008 |
+| `projects/cpp/libxml2/harness/ext/writer.cpp` | 4680 |
+| `projects/cpp/libxml2/harness/ext/writer2.cpp` | 15036 |
+| `projects/cpp/libxml2/harness/ext/xpathfn.cpp` | 11583 |
+| `projects/cpp/libxml2/harness/ext/xsd.hpp` | 1835 |
+| `projects/cpp/libxml2/harness/misc/api2.cpp` | 19959 |
+| `projects/cpp/libxml2/harness/misc/misc.cpp` | 3010 |
+| `projects/cpp/libxml2/harness/objects.hpp` | 11610 |
+| `projects/cpp/libxml2/harness/parse/parse.cpp` | 2851 |
+| `projects/cpp/libxml2/harness/parse/parse2.cpp` | 22068 |
+| `projects/cpp/libxml2/harness/parse/sax2.cpp` | 7353 |
+| `projects/cpp/libxml2/harness/query/xpath.cpp` | 1606 |
+| `projects/cpp/libxml2/harness/tree/build.cpp` | 15449 |
+| `projects/cpp/libxml2/harness/tree/tree.cpp` | 6596 |
+| `projects/cpp/libxml2/harness/xpath/eval.cpp` | 5481 |
+| `projects/cpp/libxml2/harness/xpath/nodesets.cpp` | 19097 |
+| `projects/cpp/libxml2/harness/xpath/values.cpp` | 13410 |
+| `projects/cpp/libxml2/stitch.toml` | 728 |
+| `projects/cpp/tinyxml2/.dockerignore` | 8 |
+| `projects/cpp/tinyxml2/.gitignore` | 9 |
+| `projects/cpp/tinyxml2/Dockerfile` | 820 |
+| `projects/cpp/tinyxml2/harness/attr/attr.cpp` | 6500 |
+| `projects/cpp/tinyxml2/harness/attr/text.cpp` | 5601 |
+| `projects/cpp/tinyxml2/harness/attr/values.cpp` | 5103 |
+| `projects/cpp/tinyxml2/harness/check/consistency.cpp` | 2784 |
+| `projects/cpp/tinyxml2/harness/doc/copy.cpp` | 4400 |
+| `projects/cpp/tinyxml2/harness/doc/decoders.cpp` | 2479 |
+| `projects/cpp/tinyxml2/harness/doc/doc.cpp` | 2204 |
+| `projects/cpp/tinyxml2/harness/objects.hpp` | 2640 |
+| `projects/cpp/tinyxml2/harness/print/print.cpp` | 14785 |
+| `projects/cpp/tinyxml2/harness/tree/create.cpp` | 1233 |
+| `projects/cpp/tinyxml2/harness/tree/handle.cpp` | 2782 |
+| `projects/cpp/tinyxml2/harness/tree/insert.cpp` | 4334 |
+| `projects/cpp/tinyxml2/harness/tree/insert_new.cpp` | 3823 |
+| `projects/cpp/tinyxml2/harness/tree/nav.cpp` | 3083 |
+| `projects/cpp/tinyxml2/harness/util/util.cpp` | 6404 |
+| `projects/cpp/tinyxml2/stitch.toml` | 675 |
+| `projects/go/expr/.dockerignore` | 8 |
+| `projects/go/expr/.gitignore` | 9 |
+| `projects/go/expr/Dockerfile` | 277 |
+| `projects/go/expr/harness/api.go` | 12911 |
+| `projects/go/expr/harness/stubs.go` | 15235 |
+| `projects/go/expr/stitch.toml` | 609 |
+| `projects/go/gjson/.dockerignore` | 8 |
+| `projects/go/gjson/.gitignore` | 9 |
+| `projects/go/gjson/Dockerfile` | 93 |
+| `projects/go/gjson/harness/stubs.go` | 11310 |
+| `projects/go/gjson/stitch.toml` | 365 |
+| `projects/go/yaml/.dockerignore` | 8 |
+| `projects/go/yaml/.gitignore` | 9 |
+| `projects/go/yaml/Dockerfile` | 93 |
+| `projects/go/yaml/harness/options.go` | 9498 |
+| `projects/go/yaml/harness/stubs.go` | 17467 |
+| `projects/go/yaml/stitch.toml` | 447 |
+| `projects/java/commons-compress/.dockerignore` | 8 |
+| `projects/java/commons-compress/.gitignore` | 9 |
+| `projects/java/commons-compress/Dockerfile` | 1351 |
+| `projects/java/commons-compress/harness/Api.java` | 105372 |
+| `projects/java/commons-compress/harness/Stubs.java` | 21338 |
+| `projects/java/commons-compress/stitch.toml` | 715 |
+| `projects/java/jsoup/.dockerignore` | 8 |
+| `projects/java/jsoup/.gitignore` | 9 |
+| `projects/java/jsoup/Dockerfile` | 412 |
+| `projects/java/jsoup/harness/Stubs.java` | 66121 |
+| `projects/java/jsoup/stitch.toml` | 322 |
+| `projects/java/snakeyaml/.dockerignore` | 8 |
+| `projects/java/snakeyaml/.gitignore` | 9 |
+| `projects/java/snakeyaml/Dockerfile` | 504 |
+| `projects/java/snakeyaml/harness/Api.java` | 53391 |
+| `projects/java/snakeyaml/harness/Stubs.java` | 36423 |
+| `projects/java/snakeyaml/stitch.toml` | 552 |
+| `projects/javascript/handlebars/.dockerignore` | 8 |
+| `projects/javascript/handlebars/.gitignore` | 9 |
+| `projects/javascript/handlebars/Dockerfile` | 363 |
+| `projects/javascript/handlebars/harness/stubs.js` | 22858 |
+| `projects/javascript/handlebars/stitch.toml` | 509 |
+| `projects/javascript/lodash/.dockerignore` | 8 |
+| `projects/javascript/lodash/.gitignore` | 9 |
+| `projects/javascript/lodash/Dockerfile` | 132 |
+| `projects/javascript/lodash/harness/arrays.js` | 19908 |
+| `projects/javascript/lodash/harness/chain.js` | 5719 |
+| `projects/javascript/lodash/harness/common.js` | 5646 |
+| `projects/javascript/lodash/harness/func.js` | 13439 |
+| `projects/javascript/lodash/harness/lang.js` | 7488 |
+| `projects/javascript/lodash/harness/strings.js` | 10508 |
+| `projects/javascript/lodash/harness/stubs.js` | 13311 |
+| `projects/javascript/lodash/stitch.toml` | 280 |
+| `projects/javascript/semver/.dockerignore` | 8 |
+| `projects/javascript/semver/.gitignore` | 9 |
+| `projects/javascript/semver/Dockerfile` | 207 |
+| `projects/javascript/semver/harness/stubs.js` | 17017 |
+| `projects/javascript/semver/stitch.toml` | 260 |
+| `projects/python/dateutil/.dockerignore` | 8 |
+| `projects/python/dateutil/.gitignore` | 9 |
+| `projects/python/dateutil/Dockerfile` | 228 |
+| `projects/python/dateutil/harness/stubs.py` | 34293 |
+| `projects/python/dateutil/stitch.toml` | 275 |
+| `projects/python/jinja2/.dockerignore` | 8 |
+| `projects/python/jinja2/.gitignore` | 9 |
+| `projects/python/jinja2/Dockerfile` | 313 |
+| `projects/python/jinja2/harness/stubs.py` | 39537 |
+| `projects/python/jinja2/stitch.toml` | 494 |
+| `projects/python/tomlkit/.dockerignore` | 8 |
+| `projects/python/tomlkit/.gitignore` | 9 |
+| `projects/python/tomlkit/Dockerfile` | 98 |
+| `projects/python/tomlkit/harness/stubs.py` | 34811 |
+| `projects/python/tomlkit/stitch.toml` | 271 |
+| `projects/ruby/addressable/.dockerignore` | 8 |
+| `projects/ruby/addressable/.gitignore` | 9 |
+| `projects/ruby/addressable/Dockerfile` | 296 |
+| `projects/ruby/addressable/harness/stubs.rb` | 22333 |
+| `projects/ruby/addressable/stitch.toml` | 473 |
+| `projects/ruby/mail/.dockerignore` | 8 |
+| `projects/ruby/mail/.gitignore` | 9 |
+| `projects/ruby/mail/Dockerfile` | 299 |
+| `projects/ruby/mail/harness/stubs.rb` | 32650 |
+| `projects/ruby/mail/stitch.toml` | 443 |
+| `projects/ruby/rexml/.dockerignore` | 8 |
+| `projects/ruby/rexml/.gitignore` | 9 |
+| `projects/ruby/rexml/Dockerfile` | 192 |
+| `projects/ruby/rexml/harness/stubs.rb` | 40366 |
+| `projects/ruby/rexml/stitch.toml` | 445 |
+| `projects/rust/regex/.dockerignore` | 8 |
+| `projects/rust/regex/.gitignore` | 9 |
+| `projects/rust/regex/Dockerfile` | 304 |
+| `projects/rust/regex/harness/automata.rs` | 49360 |
+| `projects/rust/regex/harness/objects.rs` | 4107 |
+| `projects/rust/regex/harness/stubs.rs` | 16642 |
+| `projects/rust/regex/harness/syntax.rs` | 21475 |
+| `projects/rust/regex/stitch.toml` | 561 |
+| `projects/rust/smallvec/.dockerignore` | 8 |
+| `projects/rust/smallvec/.gitignore` | 9 |
+| `projects/rust/smallvec/Dockerfile` | 62 |
+| `projects/rust/smallvec/harness/stubs.rs` | 26813 |
+| `projects/rust/smallvec/stitch.toml` | 593 |
+| `projects/rust/url/.dockerignore` | 8 |
+| `projects/rust/url/.gitignore` | 9 |
+| `projects/rust/url/Dockerfile` | 62 |
+| `projects/rust/url/harness/stubs.rs` | 20266 |
+| `projects/rust/url/stitch.toml` | 275 |
+| `projects/swift/swift-syntax/.dockerignore` | 8 |
+| `projects/swift/swift-syntax/.gitignore` | 9 |
+| `projects/swift/swift-syntax/Dockerfile` | 286 |
+| `projects/swift/swift-syntax/harness/diagnostic_messages.swift` | 7887 |
+| `projects/swift/swift-syntax/harness/stubs.swift` | 48155 |
+| `projects/swift/swift-syntax/stitch.toml` | 1252 |
+| `projects/swift/swiftsoup/.dockerignore` | 8 |
+| `projects/swift/swiftsoup/.gitignore` | 9 |
+| `projects/swift/swiftsoup/Dockerfile` | 286 |
+| `projects/swift/swiftsoup/harness/stubs.swift` | 46591 |
+| `projects/swift/swiftsoup/stitch.toml` | 591 |
+| `projects/swift/yams/.dockerignore` | 8 |
+| `projects/swift/yams/.gitignore` | 9 |
+| `projects/swift/yams/Dockerfile` | 286 |
+| `projects/swift/yams/harness/stubs.swift` | 31715 |
+| `projects/swift/yams/stitch.toml` | 582 |
+
+## Removed — unreferenced example (`examples/cpp-demo`, 7 files, 6696 B)
+
+Decision D5 — minimize.phext `1.1.1/1.3.1/1.1.5`
+
+tests/smoke.sh — the C/C++ end-to-end flow — runs on examples/demolib, not cpp-demo. tests/languages.py builds its demo path as examples/<lang>-demo for DEMOS keys python, javascript, java, go, rust, ruby, swift, objc; there is no cpp key. languages/README.md:127 states the convention: an example in examples/<lang>-demo 'and a line in tests/languages.py' — cpp-demo has no such line. The literal string 'cpp-demo' occurs nowhere in the in-scope tree outside examples/cpp-demo/stitch.toml's own name field. Every other demo root is referenced (demolib + demolib-src.bundle by smoke.sh; the eight <lang>-demo trees by languages.py construction) and stays.
+
+| File | Bytes |
+|---|---:|
+| `examples/cpp-demo/.dockerignore` | 8 |
+| `examples/cpp-demo/Dockerfile` | 101 |
+| `examples/cpp-demo/harness/stubs.cpp` | 1915 |
+| `examples/cpp-demo/lib/Makefile` | 63 |
+| `examples/cpp-demo/lib/kv.c` | 3653 |
+| `examples/cpp-demo/lib/kv.h` | 798 |
+| `examples/cpp-demo/stitch.toml` | 158 |
+
+## Modified — ignore files lose their `website/` lines (D7)
+
+Decision D7 — minimize.phext `1.1.1/1.3.1/1.1.7`
+
+after D2, .gitignore's '# docs site' block (website/node_modules/, website/dist/, website/.astro/, website/src/content/docs/reference/languages/, website/src/content/docs/reference/cli.md, website/src/content/docs/reference/stitch-toml.md, website/src/content/docs/agents/) and .dockerignore's 'website' line name a tree that no longer exists. Those exact lines are removed; no other line of either file changes. (.dockerignore's 'docs' entry also names no current path but is outside F4's scope and is left alone.)
+
+Lines removed:
+.gitignore: # docs site
+.gitignore: website/node_modules/
+.gitignore: website/dist/
+.gitignore: website/.astro/
+.gitignore: website/src/content/docs/reference/languages/
+.gitignore: website/src/content/docs/reference/cli.md
+.gitignore: website/src/content/docs/reference/stitch-toml.md
+.gitignore: website/src/content/docs/agents/
+.dockerignore: website
+
+## Sweeps with no further removals
+
+Decision D3 — minimize.phext `1.1.1/1.3.1/1.1.3` (pass 1, class 3) and decision D7 (pass 2, class 5: duplicate-hash, generated-file, and languages/ sweeps) found nothing further that qualifies; D7's evidence is recorded in the phext. Decision D6 — minimize.phext `1.1.1/1.3.1/1.1.6`: `cli/stitch_fuzz/lints.py` was investigated for removal and is **kept** — it is imported and called by the CLI (see F6). The minimization is exactly the 413 files above (2189361 B) plus the two ignore-file line removals.
 
 ## Findings recorded, not patched
 
-From minimize.phext ch.4 — kept files with known issues, for the record:
+From minimize.phext ch.4 — kept files with known issues, and one held decision, for the record:
 
 - F1 — F1 — cli/stitch_fuzz/lints.py (7,224 B): no static reference
 - F2 — F2 — Docs describe the GitHub Actions flow that D1 removes
 - F3 — F3 — The CLI pulls container images that images.yml publishes
 - F4 — F4 — Ignore rules mention website/ after D2
+- F5 — F5 — HELD CUT, measured not executed: whole language backends (pass 2)
+- F6 — F6 — F1 WITHDRAWN: cli/stitch_fuzz/lints.py is referenced and live
